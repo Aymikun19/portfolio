@@ -56,7 +56,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ id: stri
             <a href={p.live} target="_blank" rel="noreferrer" className="btn-primary">Visit live site <ArrowUpRight size={16} aria-hidden /></a>
           )}
           {p.repo && (
-            <a href={p.repo} target="_blank" rel="noreferrer" className="btn-ghost"><GitHubIcon className="size-4" /> Source code</a>
+            <a href={p.repo} target="_blank" rel="noreferrer" className="btn-ghost"><GitHubIcon className="size-4" /> View the code</a>
           )}
         </div>
       </header>
@@ -70,7 +70,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ id: stri
 
       <div className="mt-12 grid gap-10 md:grid-cols-[1fr_260px]">
         <section aria-labelledby="highlights">
-          <h2 id="highlights" className="text-xl font-semibold">Highlights</h2>
+          <h2 id="highlights" className="text-xl font-semibold">What it does</h2>
           {p.highlights && p.highlights.length > 0 ? (
             <ul className="mt-5 grid gap-4">
               {p.highlights.map((h) => (
@@ -86,7 +86,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ id: stri
         </section>
         <aside className="grid h-fit gap-6">
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-widest text-muted">Built with</h2>
+            <h2 className="font-mono text-xs uppercase tracking-widest text-muted">Tools used</h2>
             <div className="mt-3 flex flex-wrap gap-1.5">{p.tech.map((t) => <span key={t} className="chip">{t}</span>)}</div>
           </div>
           {p.live && (
@@ -97,6 +97,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ id: stri
           )}
         </aside>
       </div>
+
+      <Link href="/#contact" className="btn-primary mt-12">Ask me for something like this</Link>
 
       <nav aria-label="More projects" className="mt-16 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
         {prev ? (

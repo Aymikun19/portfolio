@@ -4,25 +4,25 @@ const GH = process.env.NEXT_PUBLIC_GITHUB_USERNAME || "Aymikun19";
 const repo = (name: string) => `https://github.com/${GH}/${name}`;
 
 // Seed content. Everything here can be edited from /admin once deployed.
-export const SEED_VERSION = 5;
+export const SEED_VERSION = 6;
 
 export const defaultContent: SiteContent = {
   seedVersion: SEED_VERSION,
   profile: {
     name: "Olopade Oreoluwa Daniel",
     alias: "Senpai",
-    title: "Full-Stack Developer · Data & AI · Graphic Designer",
+    title: "Websites, web apps, data dashboards and design",
     tagline:
-      "I build fast, data-driven web apps with Next.js and Supabase, and I'm digging deep into data science.",
+      "I help businesses, schools and student groups get online with websites and apps that are easy to use.",
     about:
-      "I'm a Computer Science undergraduate at Redeemer's University who ships real products. I'm on the technical team at CGHDS, I build client websites at Lightiverse, and I built my faculty association's first-ever digital elections. I completed a four-month AI internship at CodeAlpha and lead hands-on bootcamps as Technical Lead of the AWS Student Builder Group. I like owning a feature end to end: the interface, the database, the auth and the deploy. Lately I've been going deep on big-data tooling like Spark and on making recommendation systems fairer.",
+      "I'm Oreoluwa, a Computer Science student at Redeemer's University. I design and build websites at Lightiverse, work on the technical team at CGHDS, and built my faculty association's first-ever digital elections. I can take your idea from the first design to a working site online.",
     location: "Nigeria",
     email: "ayomikunolopade19@gmail.com",
     github: `https://github.com/${GH}`,
     linkedin: "",
     resumeUrl: "",
     photo: "/me.webp",
-    availability: "Open to internships (SIWES), contract and remote roles",
+    availability: "Available for new projects, contracts and internships",
   },
   skills: [
     { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML & CSS"] },
@@ -97,7 +97,7 @@ export const defaultContent: SiteContent = {
       id: "runacos-elections",
       title: "NACOS RUN Digital Elections",
       description:
-        "The first-ever digital elections for my faculty's student association (RUNACOS), used to elect the 2026/27 executive council. Fresh students sign in with their matric or JAMB number, continuing students verify with a one-time code sent to their school email, and organisers run the election from an admin console.",
+        "Online voting for a university student association. Students confirm who they are, vote in secret, and organisers manage everything from one place.",
       tech: ["Next.js", "Vercel"],
       category: "fullstack",
       repo: "",
@@ -110,7 +110,7 @@ export const defaultContent: SiteContent = {
       id: "cghds-website",
       title: "CGHDS Website",
       description:
-        "The official website of the Centre for Gender, Humanitarian & Development Studies at Redeemer's University, built by the centre's four-person technical team, which I joined in January 2026. Covers programmes, events, staff, a gallery, publications and an admin portal, with light and dark themes.",
+        "The official website of a university research centre, with its programmes, events, staff, gallery and publications. Built with the centre's technical team.",
       tech: ["Next.js", "Vercel"],
       category: "fullstack",
       repo: "",
@@ -123,7 +123,7 @@ export const defaultContent: SiteContent = {
       id: "siwes-logbook",
       title: "SIWES Logbook",
       description:
-        "A digital industrial-training logbook. Students log daily work, supervisors review and sign off each week, and the whole logbook exports to a printable PDF.",
+        "An online logbook for industrial training. Students record their daily work, supervisors sign it off, and it prints as a neat document.",
       tech: ["Next.js", "Supabase", "Row Level Security", "Tailwind"],
       category: "fullstack",
       repo: repo("siwes-logbook"),
@@ -136,7 +136,7 @@ export const defaultContent: SiteContent = {
       id: "event-checkin",
       title: "EventPass: QR Check-in",
       description:
-        "Event registration that emails each attendee a QR ticket through Resend, plus a phone-friendly scanner page for door check-in and a live attendance count.",
+        "Event sign-up that emails each guest a ticket, so you can check people in at the door with a phone and see who has arrived.",
       tech: ["Next.js", "Supabase", "Resend", "QR codes"],
       category: "fullstack",
       repo: repo("eventpass"),
@@ -149,7 +149,7 @@ export const defaultContent: SiteContent = {
       id: "naira-split",
       title: "NairaSplit",
       description:
-        "Split shared bills with friends in naira. Tracks who paid what and works out the fewest transfers needed to settle up.",
+        "Share bills with friends in naira and see the simplest way for everyone to pay each other back.",
       tech: ["Next.js", "Supabase", "TypeScript", "Vitest"],
       category: "fullstack",
       repo: repo("naira-split"),
@@ -162,7 +162,7 @@ export const defaultContent: SiteContent = {
       id: "campus-market",
       title: "CampusMart",
       description:
-        "A student marketplace with photo galleries, in-app buyer-seller chat with voice notes and photos, full-text search, and sales that the buyer confirms.",
+        "A campus marketplace where students list items with photos, search, chat with each other and confirm sales.",
       tech: ["Next.js", "Supabase Realtime", "Supabase Storage", "Postgres full-text search", "MediaRecorder"],
       category: "fullstack",
       repo: repo("campus-mart"),
@@ -175,7 +175,7 @@ export const defaultContent: SiteContent = {
       id: "study-rooms",
       title: "StudyRooms",
       description:
-        "Public and password-protected study rooms with live chat, voice notes, file sharing, presence and a shared Pomodoro timer whose focus and break lengths anyone in the room can adjust.",
+        "Online study rooms with chat, voice notes, file sharing and a shared focus timer.",
       tech: ["Next.js", "Supabase Realtime", "Storage", "pgcrypto", "MediaRecorder"],
       category: "fullstack",
       repo: repo("study-rooms"),
@@ -188,7 +188,7 @@ export const defaultContent: SiteContent = {
       id: "snip-links",
       title: "Snip: Link Shortener + Analytics",
       description:
-        "Short links with click analytics: daily clicks, top referrers and device breakdowns, charted per link.",
+        "Turn long links into short ones and see how many people click them, and from where.",
       tech: ["Next.js", "Supabase", "Recharts"],
       category: "fullstack",
       repo: repo("snip-links"),
@@ -201,7 +201,7 @@ export const defaultContent: SiteContent = {
       id: "job-tracker",
       title: "HuntBoard: Job Application Tracker",
       description:
-        "A drag-and-drop kanban board for job applications with stages, follow-up reminders and a pipeline summary.",
+        "A simple board for keeping track of job applications and when to follow up.",
       tech: ["Next.js", "Supabase", "dnd-kit"],
       category: "fullstack",
       repo: repo("huntboard"),
@@ -214,7 +214,7 @@ export const defaultContent: SiteContent = {
       id: "churn-predictor",
       title: "Customer Churn Predictor",
       description:
-        "End-to-end ML on 7,043 telecom customers: EDA, three models compared with cross-validation (ROC-AUC 0.845), out-of-fold threshold tuning and a Streamlit risk scorer.",
+        "Shows a telecom business which customers are likely to leave, so it can act early.",
       tech: ["Python", "pandas", "scikit-learn", "Streamlit"],
       category: "data",
       repo: repo("churn-predictor"),
@@ -227,7 +227,7 @@ export const defaultContent: SiteContent = {
       id: "music-store-sql",
       title: "Music Store SQL Analytics",
       description:
-        "Seven business questions answered in SQL on the Chinook store database: revenue trends, a genre Pareto analysis, RFM segmentation and cohort retention, plus an auto-generated report and reconciliation tests.",
+        "Turns a music shop's sales records into clear answers about what sells and which customers come back.",
       tech: ["SQL", "Window functions", "Python", "pandas"],
       category: "data",
       repo: repo("music-store-sql-analytics"),
@@ -240,7 +240,7 @@ export const defaultContent: SiteContent = {
       id: "movie-recs",
       title: "Movie Recommender (ALS from scratch)",
       description:
-        "Matrix factorisation written in NumPy and evaluated on users' future ratings. It shows that low RMSE doesn't mean good recommendations, and a trending-aware hybrid beats every baseline on recall@10.",
+        "Suggests films a viewer is likely to enjoy and explains why.",
       tech: ["Python", "NumPy", "Recommender systems", "Streamlit"],
       category: "data",
       repo: repo("movie-recommender"),

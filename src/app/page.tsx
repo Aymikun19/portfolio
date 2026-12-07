@@ -1,4 +1,4 @@
-import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
+import { AppWindow, ArrowRight, ChartColumn, Globe, Palette, Download, Mail, MapPin } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { mediaUrl } from "@/lib/media";
 import { getPublicContent } from "@/lib/store";
@@ -8,11 +8,18 @@ import type { Experience } from "@/lib/types";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
 
 const nav = [
+  ["Services", "#services"],
+  ["Work", "#projects"],
   ["About", "#about"],
-  ["Projects", "#projects"],
-  ["Experience", "#experience"],
   ["Contact", "#contact"],
 ];
+
+const services = [
+  [Globe, "Business and organisation websites", "A clear, fast site that tells people what you do and how to reach you."],
+  [AppWindow, "Web apps", "Online sign-ups, voting, bookings, marketplaces and dashboards."],
+  [ChartColumn, "Data reports", "Your records turned into charts and answers you can act on."],
+  [Palette, "Graphic design", "Flyers, social posts and brand assets."],
+] as const;
 
 export default async function Home() {
   const { profile, skills, experience, leadership, projects } =
@@ -21,12 +28,6 @@ export default async function Home() {
   const ordered = [...projects].sort(
     (a, b) => Number(b.featured) - Number(a.featured),
   );
-  const stats = [
-    [String(projects.length), "projects shipped"],
-    [String(projects.filter((p) => p.live).length), "live apps"],
-    [String(new Set(projects.flatMap((p) => p.tech)).size), "technologies used"],
-    [String(experience.length + leadership.length), "roles held"],
-  ];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -90,11 +91,11 @@ export default async function Home() {
                 {profile.tagline}
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <a href="#projects" className="btn-primary">
-                  See my work <ArrowRight size={16} aria-hidden />
+                <a href="#contact" className="btn-primary">
+                  Start a project <ArrowRight size={16} aria-hidden />
                 </a>
-                <a href="#contact" className="btn-ghost">
-                  Get in touch
+                <a href="#projects" className="btn-ghost">
+                  See my work
                 </a>
                 {profile.resumeUrl && (
                   <a
@@ -155,23 +156,29 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* About + skills */}
-        <section aria-label="At a glance" className="container-x">
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
-            {stats.map(([n, label]) => (
-              <div key={label} className="bg-panel px-6 py-5">
-                <dt className="font-mono text-[11px] uppercase tracking-widest text-muted">{label}</dt>
-                <dd className="mt-1 text-3xl font-semibold tracking-tight">{n}</dd>
-              </div>
+        <section id="services" className="container-x scroll-mt-20 py-16">
+          <h2 className="h2">How I can help</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {services.map(([Icon, name, text]) => (
+              <a key={name} href="#contact" className="card p-6 transition hover:border-accent">
+                <Icon className="text-accent" aria-hidden />
+                <h3 className="mt-3 font-semibold">{name}</h3>
+                <p className="mt-1 text-sm text-muted">{text}</p>
+              </a>
             ))}
-          </dl>
+          </div>
+        </section>
+
+        {/* Work */}
+        <section id="projects" className="container-x scroll-mt-20 py-16">
+          <h2 className="h2">Recent work</h2>
+          <ProjectExplorer projects={ordered} />
         </section>
 
         <section id="about" className="container-x scroll-mt-20 py-16">
-          <p className="eyebrow">About</p>
-          <div className="mt-2 grid gap-10 md:grid-cols-[1.3fr_1fr]">
+                    <div className="mt-2 grid gap-10 md:grid-cols-[1.3fr_1fr]">
             <div>
-              <h2 className="h2">Builder first, student always.</h2>
+              <h2 className="h2">About me</h2>
               <p className="mt-5 leading-relaxed text-muted whitespace-pre-line">
                 {profile.about}
               </p>
@@ -179,7 +186,9 @@ export default async function Home() {
                 <MapPin size={15} aria-hidden /> {profile.location}
               </p>
             </div>
-            <div className="grid gap-4">
+            <details className="h-fit">
+              <summary className="cursor-pointer font-semibold">Tools I use</summary>
+              <div className="mt-4 grid gap-4">
               {skills.map((s) => (
                 <div key={s.group} className="card p-5">
                   <p className="font-mono text-xs uppercase tracking-widest text-accent-2">
@@ -194,21 +203,14 @@ export default async function Home() {
                   </div>
                 </div>
               ))}
-            </div>
+              </div>
+            </details>
           </div>
-        </section>
-
-        {/* Projects */}
-        <section id="projects" className="container-x scroll-mt-20 py-16">
-          <p className="eyebrow">Projects</p>
-          <h2 className="h2">Things I&apos;ve built</h2>
-          <ProjectExplorer projects={ordered} />
         </section>
 
         {/* Experience */}
         <section id="experience" className="container-x scroll-mt-20 py-16">
-          <p className="eyebrow">Experience</p>
-          <h2 className="h2">Where I&apos;ve worked &amp; led</h2>
+                    <h2 className="h2">Experience</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
             <Timeline title="Work" items={experience} />
             <Timeline title="Leadership" items={leadership} />
@@ -217,11 +219,10 @@ export default async function Home() {
 
         {/* Contact */}
         <section id="contact" className="container-x scroll-mt-20 py-16">
-          <p className="eyebrow">Contact</p>
-          <h2 className="h2">Let&apos;s build something.</h2>
+                    <h2 className="h2">Tell me about your project</h2>
           <p className="mt-4 max-w-xl text-muted">
-            Have a role, a project or a question? Send a message and it lands
-            straight in my inbox.
+            Say what you need and when you need it. Your message comes straight
+            to my inbox.
           </p>
           <div className="mt-8 max-w-2xl">
             <ContactForm />
@@ -232,7 +233,7 @@ export default async function Home() {
       <footer className="border-t border-line py-8">
         <div className="container-x flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
           <p>© {profile.name}</p>
-          <p className="font-mono text-xs">Next.js · Vercel · Resend</p>
+          <a href="#top" className="hover:text-ink">Back to top</a>
         </div>
       </footer>
     </>

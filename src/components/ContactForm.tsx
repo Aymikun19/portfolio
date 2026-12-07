@@ -39,8 +39,8 @@ export function ContactForm() {
         </label>
       </div>
       <label className="field">
-        <span>Subject</span>
-        <input name="subject" maxLength={120} placeholder="Internship, project, collaboration…" />
+        <span>What do you need?</span>
+        <input name="subject" maxLength={120} placeholder="Website, web app, design…" />
       </label>
       <label className="field">
         <span>Message</span>

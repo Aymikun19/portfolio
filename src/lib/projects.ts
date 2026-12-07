@@ -14,4 +14,4 @@ export const PROJECT_LOGOS = new Set([
   "movie-recs",
 ]);
 
-export const CATEGORY_LABEL = { fullstack: "Full-stack apps", data: "Data & machine learning" } as const;
+export const CATEGORY_LABEL = { fullstack: "Website or app apps", data: "Data & machine learning" } as const;

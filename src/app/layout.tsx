@@ -11,12 +11,12 @@ const site =
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: "Olopade Oreoluwa · Full-Stack Developer", template: "%s" },
+  title: { default: "Olopade Oreoluwa · Websites and web apps", template: "%s" },
   description:
-    "Portfolio of Olopade Oreoluwa Daniel (Senpai): full-stack developer (Next.js, Supabase), data and AI enthusiast and graphic designer.",
+    "Olopade Oreoluwa designs and builds websites, web apps, data reports and graphics.",
   openGraph: {
-    title: "Olopade Oreoluwa · Full-Stack Developer",
-    description: "Next.js · Supabase · Data & AI",
+    title: "Olopade Oreoluwa · Websites and web apps",
+    description: "Websites, web apps, data reports and design",
     type: "website",
   },
 };

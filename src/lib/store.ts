@@ -4,6 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { promises as fs } from "fs";
 import path from "path";
 import { defaultContent, SEED_VERSION } from "./defaults";
+import { previousContent } from "./previous-defaults";
 import type { Experience, Message, SiteContent } from "./types";
 
 /**
@@ -132,12 +133,22 @@ function migrate(c: SiteContent): SiteContent {
       }
       return next;
     });
+  // v6: client-friendly wording, only where the saved text is still the old default.
+  for (const k of ["title", "tagline", "about", "availability"] as const) {
+    if (profile[k] === previousContent.profile[k]) profile[k] = defaultContent.profile[k];
+  }
+  const friendly = projects.map((p) => {
+    const was = previousContent.projects.find((x) => x.id === p.id);
+    const now = seedById.get(p.id);
+    return was && now && p.description === was.description ? { ...p, description: now.description } : p;
+  });
+
   return {
     ...c,
     seedVersion: SEED_VERSION,
     profile,
     skills,
-    projects,
+    projects: friendly,
     experience: mergeRoles(toLinkedIn(c.experience ?? []), defaultContent.experience),
     leadership: mergeRoles(toLinkedIn(c.leadership ?? []), defaultContent.leadership),
   };
