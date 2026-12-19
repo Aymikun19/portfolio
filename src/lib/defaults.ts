@@ -4,7 +4,7 @@ const GH = process.env.NEXT_PUBLIC_GITHUB_USERNAME || "Aymikun19";
 const repo = (name: string) => `https://github.com/${GH}/${name}`;
 
 // Seed content. Everything here can be edited from /admin once deployed.
-export const SEED_VERSION = 6;
+export const SEED_VERSION = 7;
 
 export const defaultContent: SiteContent = {
   seedVersion: SEED_VERSION,
@@ -149,14 +149,14 @@ export const defaultContent: SiteContent = {
       id: "naira-split",
       title: "NairaSplit",
       description:
-        "Share bills with friends in naira and see the simplest way for everyone to pay each other back.",
-      tech: ["Next.js", "Supabase", "TypeScript", "Vitest"],
+        "Private bill-splitting groups in naira with fewest-transfer settle-up, plus group chat, voice notes and direct messages for the people involved.",
+      tech: ["Next.js", "Supabase Realtime", "Supabase Storage", "Row Level Security", "MediaRecorder", "TypeScript", "Vitest"],
       category: "fullstack",
       repo: repo("naira-split"),
       live: "https://naira-split.vercel.app",
       image: "/projects/shots/naira-split.webp",
       featured: true,
-      highlights: ["Money stored in integer kobo, so splits are exact.", "Split equally, by exact amounts or by percentages, with live validation.", "Greedy settle-up algorithm that clears every debt in at most n-1 transfers, covered by unit tests.", "Balance chart, spending insights, invite links and CSV export."],
+      highlights: ["Money stored in integer kobo, so splits are exact, with a settle-up algorithm that clears every debt in at most n-1 transfers, covered by unit tests.", "Private groups: joining needs a code, admins can reset it or remove anyone, and removed people are soft-deleted so old balances still add up.", "Realtime group chat, voice notes and private direct messages. Messages can be edited, voice notes deleted, and private audio is served through signed links.", "Bank details beside each settle-up transfer, one-tap payment reminders, unread badges and an activity feed written by database triggers.", "Access rules enforced in Postgres with row level security and security-definer functions, so a forged request cannot bypass them."],
     },
     {
       id: "campus-market",

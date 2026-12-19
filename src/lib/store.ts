@@ -105,6 +105,8 @@ function migrate(c: SiteContent): SiteContent {
   const OLD_TEXT: Record<string, string> = {
     "study-rooms": "Realtime study rooms with live chat, shared Pomodoro timers and presence indicators showing who is online.",
     "campus-market": "A student marketplace for buying and selling within campus, with listings, image uploads, search, filters and WhatsApp contact links.",
+    // v7: NairaSplit gained private groups, chat and voice notes.
+    "naira-split": "Share bills with friends in naira and see the simplest way for everyone to pay each other back.",
   };
   const seedById = new Map(defaultContent.projects.map((p) => [p.id, p]));
   const projects = [...newProjects, ...c.projects].map((p) => {
